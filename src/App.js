@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import Navbar from "./Components/NavBar";
+import Movies from "./Pages/Movies";
+import Favorites from "./Pages/Favorites";
+import MovieDetails from "./Pages/MovieDetails";
+import Login from "./Pages/Login";
+import Register from "./Pages/Register";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <div className="container mt-4">
+        <Switch>
+          <Route exact path="/" component={Movies} />
+          <Route path="/favorites" component={Favorites} />
+          <Route path="/movie/:id" component={MovieDetails} />
+          <Route path="/login" component={Login} />
+          <Route path="/register" component={Register} />
+
+
+
+        </Switch>
+      </div>
+    </Router>
   );
 }
 
